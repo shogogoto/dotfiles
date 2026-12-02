@@ -19,6 +19,10 @@ clean_vim() {
 export DOTFILE_CONFIG="$HOME/dotfiles/config"
 export ZELLIJ_CONFIG_DIR=$DOTFILE_CONFIG/zellij
 export STARSHIP_CONFIG=$DOTFILE_CONFIG/starship.toml
+# Prefer the persistent GCR agent socket over per-SSH /tmp forwarding sockets.
+if [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/gcr/ssh"
+fi
 
 
 alias vi='nvim'
@@ -90,3 +94,5 @@ fi
 if [ -n "$SSH_CONNECTION" ]; then
   export TERM=xterm-256color
 fi
+
+source <(npm completion) # npm補完

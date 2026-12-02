@@ -84,6 +84,22 @@ Masonやlazy.nvimがダウンロードするものまでNixで固定する構成
 cmigemoの実行パスはPATHから取得し、辞書パスはNixが `MIGEMO_DICT` で渡す。
 認証用の `config/pypoetry/auth.toml` は管理・コピーしない。
 
+### NeovimのCode Action
+
+`config/nvim/lua/plugins/code_action.lua` で、既存のSnacks pickerを
+`vim.ui.select` に接続する。新しいプラグインは追加しない。
+`<leader>ca` は中央の検索付きfloatingで候補を表示する。
+入力で絞り込み、`Ctrl-j` / `Ctrl-k`・矢印で選択、`Enter`で実行、`Esc`で中止する。
+`ga` の既存の変更プレビューとTelescope設定は変更しない。
+Code Action以外で `vim.ui.select` を使う選択画面も同じUIになる。
+更新後はNeovimを再起動する。
+
+既存Snacksを使った非対話テスト（プラグインのインストール・更新はしない）:
+
+```sh
+nvim --headless -u NONE -i NONE -l config/nvim/tests/code_action.lua
+```
+
 ## 移行先OS側の初期設定
 
 `install-nix.sh` はapt・dnf・pacmanなどを呼ばない。
